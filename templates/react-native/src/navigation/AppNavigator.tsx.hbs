@@ -1,0 +1,40 @@
+import React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+{{#if useTabs}}
+import { TabNavigator } from './TabNavigator';
+{{/if}}
+{{#each screens}}
+{{#unless isTab}}
+import { {{name}} } from '../screens/{{name}}';
+{{/unless}}
+{{/each}}
+import { colors } from '../theme/colors';
+import type { RootStackParamList } from './types';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+export function AppNavigator() {
+  return (
+    <Stack.Navigator
+      screenOptions=\{{
+        headerStyle: { backgroundColor: colors.surface },
+        headerTintColor: colors.text,
+        headerTitleStyle: { fontWeight: '600' },
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    >
+      {{#if useTabs}}
+      <Stack.Screen
+        name="MainTabs"
+        component={TabNavigator}
+        options=\{{ headerShown: false }}
+      />
+      {{/if}}
+      {{#each screens}}
+      {{#unless isTab}}
+      <Stack.Screen name="{{route}}" component={ {{~name~}} } />
+      {{/unless}}
+      {{/each}}
+    </Stack.Navigator>
+  );
+}

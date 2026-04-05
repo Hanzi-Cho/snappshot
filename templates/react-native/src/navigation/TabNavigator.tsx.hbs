@@ -1,0 +1,46 @@
+import React from 'react';
+import { Text } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+{{#each tabScreens}}
+import { {{name}} } from '../screens/{{name}}';
+{{/each}}
+import { colors } from '../theme/colors';
+
+const Tab = createBottomTabNavigator();
+
+const tabIcons: Record<string, string> = {
+  Home: '🏠', Feed: '📰', Search: '🔍', Explore: '🧭',
+  Profile: '👤', Settings: '⚙️', Chat: '💬', MyPage: '👤',
+  Dashboard: '📊', Calendar: '📅', Map: '🗺️', Cart: '🛒', Orders: '📦',
+};
+
+export function TabNavigator() {
+  return (
+    <Tab.Navigator
+      screenOptions=\{{
+        headerShown: false,
+        tabBarStyle: {
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
+          borderTopWidth: 1,
+          paddingBottom: 8,
+          paddingTop: 8,
+          height: 60,
+        },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textSecondary,
+      }}
+    >
+      {{#each tabScreens}}
+      <Tab.Screen
+        name="{{route}}"
+        component={ {{~name~}} }
+        options=\{{
+          tabBarLabel: '{{route}}',
+          tabBarIcon: () => <Text style=\{{ fontSize: 20 }}>{tabIcons['{{route}}'] || '📱'}</Text>,
+        }}
+      />
+      {{/each}}
+    </Tab.Navigator>
+  );
+}

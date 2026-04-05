@@ -1,0 +1,14 @@
+export const colors = {
+  primary: '{{primaryColor}}',
+  accent: '{{accentColor}}',
+  background: '{{backgroundColor}}',
+  surface: '{{#if (isDark mode)}}#1E293B{{else}}#FFFFFF{{/if}}',
+  text: '{{textColor}}',
+  textSecondary: '{{#if (isDark mode)}}#94A3B8{{else}}#64748B{{/if}}',
+  border: '{{#if (isDark mode)}}#334155{{else}}#E2E8F0{{/if}}',
+  error: '#EF4444',
+  success: '#22C55E',
+  warning: '#FBBF24',
+} as const;
+
+export type ColorKey = keyof typeof colors;
